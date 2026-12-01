@@ -1,10 +1,10 @@
 {
   "summary": {
-    "generatedAt": "2026-11-30T20:26:00.442Z",
+    "generatedAt": "2026-12-01T19:31:04.828Z",
     "guard": "0x47FfAB786f1E3fcFf63F91Ed3687390da539A40F",
     "reactive": "0x7520A38E2e73c6650aD6Cd8109C2c72d73260A44",
     "all": {
-      "loops": 48,
+      "loops": 50,
       "minMs": 800,
       "medianMs": 1400,
       "p90Ms": 2000,
@@ -18,9 +18,9 @@
       "maxMs": 1800
     },
     "live": {
-      "loops": 39,
+      "loops": 41,
       "minMs": 800,
-      "medianMs": 1200,
+      "medianMs": 1400,
       "p90Ms": 2000,
       "maxMs": 2200
     },
@@ -1175,6 +1175,54 @@
       },
       "loopMs": 1400,
       "loopBlocks": 7,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "MSTR",
+      "roundId": "36893488147419108414",
+      "fallPct": 0.7625,
+      "origin": {
+        "block": 66127523,
+        "atMs": 1796147373400
+      },
+      "reactive": {
+        "block": 9712643,
+        "tx": "0x08ff1345154e918ed5b6ca5c9b734b4e40a2b9f6842c85a3d7558cc2d8cd6c1e"
+      },
+      "callback": {
+        "block": 66127530,
+        "atMs": 1796147374800,
+        "tx": "0xb73a96d9f9fc03d69fe72c722d1bb59fd223d2bc2fe1b3f44dda9b2450697f6f"
+      },
+      "loopMs": 1400,
+      "loopBlocks": 7,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "NVDA",
+      "roundId": "36893488147419105297",
+      "fallPct": 1.0765,
+      "origin": {
+        "block": 66127523,
+        "atMs": 1796147373400
+      },
+      "reactive": {
+        "block": 9712643,
+        "tx": "0x9da0e95431db8c977487f531b35bce62bc090733b702fdaada30c551cb24678e"
+      },
+      "callback": {
+        "block": 66127531,
+        "atMs": 1796147375000,
+        "tx": "0xfb29ae0150a7c46e3df6b2d166556ca007162fbc1a74188d36886978855ad32c"
+      },
+      "loopMs": 1600,
+      "loopBlocks": 8,
       "checked": 1,
       "rescued": 0,
       "repaidUsd": 0
