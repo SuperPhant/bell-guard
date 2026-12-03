@@ -14,11 +14,11 @@ Built for the [Reactive Omni Buildathon](https://dorahacks.io/hackathon/reactive
 - **Reactive contract:** [`0x7520A38E…0A44` on Reactscan](https://lasna.reactscan.net/address/0x7520A38E2e73c6650aD6Cd8109C2c72d73260A44)
 - **Guard:** [`0x47FfAB78…A40F` on Basescan](https://sepolia.basescan.org/address/0x47FfAB786f1E3fcFf63F91Ed3687390da539A40F)
 
-Measured on-chain by 24 November: the full loop (falling print on Base → Reactive Lasna → guard running on Base) took
-**0.8–2.2 s (median 1.2 s) on 18 real falling prints** of MSTR, NVDA and TSLA on the live market, where the guard has
-**repaid debt twice on real prices** ($150.62 and $288.43 on 24 November), and **1.0–1.8 s (median 1.6 s) in 9
-sandbox crashes**. In those crashes, the protected borrower survived every race in which the confirming print came
-later than the loop, and its unprotected twin lost **$520** to the liquidation bonus each time.
+Measured on-chain by 3 December: the full loop (falling print on Base → Reactive Lasna → guard running on Base) took
+**0.8–2.2 s (median 1.4 s) on 62 real falling prints** of MSTR, NVDA and TSLA on the live market, where the guard has
+**repaid debt six times on real prices** (on 3 December, $220.47 within 1.2 s of a 15.68% MSTR print), and **1.0–1.8 s
+(median 1.6 s) in 9 sandbox crashes**. In those crashes, the protected borrower survived every race in which the
+confirming print came later than the loop, and its unprotected twin lost **$520** to the liquidation bonus each time.
 
 ## The problem
 
@@ -40,7 +40,8 @@ because the liquidator has to wait for the next print, and tokenized stocks gap 
 
 **It repays, it does not sell.** The guard pays down debt with spare tUSD the borrower set aside for it, so the
 borrower keeps every share and the upside when the stock recovers. A stop-loss would have sold the shares at the low
-print; a liquidation would have taken them with a bonus on top.
+print; a liquidation would have taken them with a bonus on top. And it acts on the loan itself: the callback that sees
+the fall repays the debt, so when the next print confirms the fall there is nothing left for a liquidator to take.
 
 ## How it works
 
@@ -98,7 +99,7 @@ when it is down nobody notices until a borrower is liquidated. With Reactive the
 subscription is the trigger, the state (the last print of every stock) lives on-chain, and the network delivers the
 callback. Measured cost: about 0.014 REACT per print on Lasna (0.27 for the first 20 prints, rises included) and a
 fraction of a cent of gas per callback on Base Sepolia. Measured speed: 0.8–2.2 s from the falling print to the guard
-running on Base (median 1.2 s on real prints). Nothing to run.
+running on Base (median 1.4 s on 62 real prints). Nothing to run.
 
 ## Measured latency
 
@@ -107,10 +108,11 @@ the guard ran. Both ends come from Base's [BaseTime predeploy](https://github.co
 (`0x4200…0030`, millisecond block timestamps, 200 ms blocks), so both are on one clock and exact to the block.
 
 **9 loops by submission (all sandbox): median 1.6 s, 90th percentile 1.8 s, fastest 1.0 s (5 blocks), slowest 1.8 s
-(9 blocks).** **18 more on the live market on 23–24 November, on real prints: median 1.2 s, 90th percentile 2.0 s,
-fastest 0.8 s (4 blocks), slowest 2.2 s (11 blocks).** When one keeper transaction records falls in several stocks,
-Reactive sends one callback per stock and they land in consecutive blocks, so the second and third stock of a print
-take a block or two longer; the first callback of each real print took 0.8–1.6 s.
+(9 blocks).** **62 more on the live market from 23 November to 3 December, on real prints: median 1.4 s, 90th
+percentile 2.0 s, fastest 0.8 s (4 blocks), slowest 2.2 s (11 blocks).** When one keeper transaction records falls in
+several stocks, Reactive sends one callback per stock and they land in consecutive blocks, so the second and third
+stock of a print take a block or two longer; the first callback of each of the 31 keeper transactions took 0.8–1.8 s
+(median 1.2 s).
 [docs/latency.md](docs/latency.md) lists every loop with its Base and Lasna transactions; a
 [workflow](.github/workflows/report.yml) refreshes it hourly on weekdays, including loops on the live market
 ([`tick.yml`](.github/workflows/tick.yml) starts it on that schedule, because GitHub's own cron trigger ran hours late
@@ -165,24 +167,35 @@ the dashboard shows them as they land.
 On Monday 23 November, the first trading day after submission, six real prints fell (MSTR by 0.72%, 3.92% and 0.13%,
 NVDA by 2.05%, TSLA by 0.22% and 0.58%). Each became a full loop in 0.8–1.2 s and the guard checked the position, but
 none needed a repayment: rising prices since the position opened had lifted its pessimistic health from about 1.40 to
-1.64, far above the 1.39 trigger set at the start. On 24 November we moved the trigger back under its health (trigger
-1.63, target 1.67, budget $3,000;
+1.64, far above the 1.39 trigger set at the start. Late on 23 November (23:21 UTC) we moved the trigger back under its
+health (trigger 1.63, target 1.67, budget $3,000;
 [`ops/src/rearm.ts`](ops/src/rearm.ts),
 [`0x111c830b…`](https://sepolia.basescan.org/tx/0x111c830b677dd900d68996da5f964761389903b22c397201e478c95fee94502d)).
 
-The same day, real prints made the guard repay twice:
+Since then, real prints have made the guard repay six times:
 
 | Real print (Base Sepolia) | `react()` (Lasna) | Guard (Base Sepolia) | Loop | Repaid | Pessimistic health |
 |---|---|---|---|---|---|
-| 05:13 UTC, MSTR −3.48%: [`0x0bb81924…`](https://sepolia.basescan.org/tx/0x0bb81924587e5028c69543cb3ec6e1e457f7434634e6c676d8ac77b924bbbf10) | [`0x71d7754d…`](https://lasna.reactscan.net/tx/0x71d7754d2dfb39baf7b4d6d0d131498517fe0d61b8d0a64846bee23420dcd8d4) | [`0x7d71d5c3…`](https://sepolia.basescan.org/tx/0x7d71d5c37ca393c5847265866a3f061b81629d0ede521cae5e60590f6de044d5) | 1.0 s | $150.62 | 1.63 → 1.67 |
-| 17:15 UTC, MSTR −3.73%, NVDA −4.13%, TSLA −1.46%: [`0x6f279ef4…`](https://sepolia.basescan.org/tx/0x6f279ef47c8623e8d1d978f41384e5ff5a3a30a7a23d685412b3b24c1da3668c) | [`0x114dc7c5…`](https://lasna.reactscan.net/tx/0x114dc7c55e90339e20f4b4548ae8e2ba4dab8da94f4f67ef4185712c19b54c81) | [`0x70f01def…`](https://sepolia.basescan.org/tx/0x70f01defd1c3a02800cf190ff9952f4dda73583f4e4dc0664db102b2cf80d132) | 0.8 s | $288.43 | 1.59 → 1.67 |
+| 24 Nov 05:13 UTC, MSTR −3.48%: [`0x0bb81924…`](https://sepolia.basescan.org/tx/0x0bb81924587e5028c69543cb3ec6e1e457f7434634e6c676d8ac77b924bbbf10) | [`0x71d7754d…`](https://lasna.reactscan.net/tx/0x71d7754d2dfb39baf7b4d6d0d131498517fe0d61b8d0a64846bee23420dcd8d4) | [`0x7d71d5c3…`](https://sepolia.basescan.org/tx/0x7d71d5c37ca393c5847265866a3f061b81629d0ede521cae5e60590f6de044d5) | 1.0 s | $150.62 | 1.63 → 1.67 |
+| 24 Nov 17:15 UTC, MSTR −3.73%, NVDA −4.13%, TSLA −1.46%: [`0x6f279ef4…`](https://sepolia.basescan.org/tx/0x6f279ef47c8623e8d1d978f41384e5ff5a3a30a7a23d685412b3b24c1da3668c) | [`0x114dc7c5…`](https://lasna.reactscan.net/tx/0x114dc7c55e90339e20f4b4548ae8e2ba4dab8da94f4f67ef4185712c19b54c81) | [`0x70f01def…`](https://sepolia.basescan.org/tx/0x70f01defd1c3a02800cf190ff9952f4dda73583f4e4dc0664db102b2cf80d132) | 0.8 s | $288.43 | 1.59 → 1.67 |
+| 25 Nov 15:20 UTC, MSTR −2.99%, NVDA −3.49%, TSLA −2.88%: [`0x9d43169b…`](https://sepolia.basescan.org/tx/0x9d43169b26282825200556756e45316ef7bbba9a9788e61e84f4310bad4c342e) | [`0x425b8bde…`](https://lasna.reactscan.net/tx/0x425b8bde985d7ff05a91ef145289a45dfc15f741699d9626bbf3ed4a151b795e) | [`0xcba159ab…`](https://sepolia.basescan.org/tx/0xcba159ab348bf0ca9222b40d316ff64100c13ef11236d4bfe0db7981a51a1847) | 1.6 s | $161.54 | 1.62 → 1.67 |
+| 25 Nov 17:21 UTC, MSTR −3.70%, NVDA −3.18%, TSLA −1.96%: [`0x7687b720…`](https://sepolia.basescan.org/tx/0x7687b720d93816c05165f3e02c897a2004f6b446ed0734841061b3462beac796) | [`0xc8b8b35e…`](https://lasna.reactscan.net/tx/0xc8b8b35e19d1fda2cfa7bd15186e84eb2e40f7e78e13057ed3d49cf86e132ced) | [`0x244666ef…`](https://sepolia.basescan.org/tx/0x244666ef0f70dcd33d70b28c5d2368e3bed2e606fb20d395e6a1fdeceac9dfbf) | 1.8 s | $153.85 | 1.62 → 1.67 |
+| 2 Dec 04:51 UTC, MSTR −2.25%, NVDA −2.14%, TSLA −1.50%: [`0xf21c1fcc…`](https://sepolia.basescan.org/tx/0xf21c1fccc623b8c14322791942943d8b6060d822de0813ee385333f00c08abf0) | [`0xc16e389d…`](https://lasna.reactscan.net/tx/0xc16e389dd6bb63ee8cf5ee7cd9807bbf85ee29b63c698cdc36260d84a6de4ef4) | [`0xa746abce…`](https://sepolia.basescan.org/tx/0xa746abce743964100222c84cf90c66a3fe0a58b928903793bfd480fc4703776d) | 1.8 s | $158.31 | 1.88 → 1.94 |
+| 3 Dec 13:58 UTC, MSTR −15.68%, NVDA −2.83%, TSLA −1.64%: [`0xae46c109…`](https://sepolia.basescan.org/tx/0xae46c109182e042288ea4d17ad5e12d2f7f84569a21b9bcaf91273dc83271f81) | [`0xd7cbbcf5…`](https://lasna.reactscan.net/tx/0xd7cbbcf58e6b6f438edb1f8fa7969b0c00396db1b52ececf9ca987d78698f281) | [`0x9d7ba7b1…`](https://sepolia.basescan.org/tx/0x9d7ba7b11b609cdf359dc0e72bbe5cf82b89557aacfd7cf96387592b73fc8736) | 1.2 s | $220.47 | 1.86 → 1.94 |
 
-In the second print three stocks fell at once. The MSTR callback, the first to land, already valued the whole position
-at the lower prints and repaid once for all three falls; the NVDA and TSLA callbacks, a block and two blocks later,
-found the position back at its target and did nothing. Both repayments came from the borrower's own reserve, within
-its $3,000 budget ($439.04 used so far), and the borrower kept every share. The position was never near liquidation
-(its pessimistic health never fell below 1.59); its trigger sits close to its health on purpose, so the loop shows up
-on ordinary moves, not only on crashes.
+The last one came on 3 December, as Bitcoin fell: MSTR printed 15.68% below its previous print, and the guard repaid
+$220.47 in 1.2 s, back to the position's target, before any next print could confirm the fall. When several stocks
+fell in one print, the MSTR callback, the first to land, already valued the whole position at the lower prints and
+repaid once for all the falls; the NVDA and TSLA callbacks, a block or two later, found the position back at its
+target and did nothing. All six repayments came from the borrower's own reserve ($1,133.20 of the $3,000 it set
+aside), and the borrower kept every share. The position was never near liquidation (its pessimistic health never fell
+below 1.59); its trigger sits close to its health on purpose, so the loop shows up on ordinary moves, not only on
+crashes. When rallies lifted its health well above the trigger, we moved the trigger back under it: on 26 November
+(trigger 1.76, target 1.80,
+[`0xae940588…`](https://sepolia.basescan.org/tx/0xae940588cbf249c2b1606f52b0ffb25f6fcfa67cc03fb8b609b5c6c6e2d95a6d))
+and on 1 December (trigger 1.90, target 1.94,
+[`0x206801ac…`](https://sepolia.basescan.org/tx/0x206801ace36265b7034efe5bf69e502560a2970995e3f6f1feedacb15caa9cf4)),
+each time with the rest of the reserve, $2,245.57, as the budget.
 
 ## Deployments
 
