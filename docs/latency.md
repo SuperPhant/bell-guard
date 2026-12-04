@@ -1,12 +1,12 @@
 # Full-loop latency
 
-Generated 2026-12-04 20:49 UTC by `ops/src/report.ts` from BellGuard's own events.
+Generated 2026-12-04 22:50 UTC by `ops/src/report.ts` from BellGuard's own events.
 
 A loop starts in the Base Sepolia block where a Bell market records a falling print (the `Observed` log Reactive
 picks up) and ends in the Base Sepolia block where BellGuard runs. Both ends are read from Base's BaseTime
 predeploy (millisecond block timestamps, 200 ms blocks), so the figures are on one clock.
 
-**82 loops: median 1.4 s, 90th percentile 2.0 s, fastest 0.6 s, slowest 2.2 s.**
+**83 loops: median 1.4 s, 90th percentile 2.0 s, fastest 0.6 s, slowest 2.2 s.**
 
 | # | Market | Stock | Print | Origin block | Reactive (Lasna block) | Callback block | Blocks | Loop | Repaid |
 |---|---|---|---|---|---|---|---|---|---|
@@ -92,3 +92,4 @@ predeploy (millisecond block timestamps, 200 ms blocks), so the figures are on o
 | 80 | live Bell | TSLA | -0.19% | 67428554 | [9951963](https://lasna.reactscan.net/tx/0x2aad2b4df3a3ac40533f0b807a5f391ca001c47daa21d408e9bb4a2f0cf72f13) | [67428562](https://sepolia.basescan.org/tx/0x6381de08f30579948a8e788a96e5538c4f7bcbc7c2069be30f647cb5e8d0890c) | 8 | **1.6 s** | - |
 | 81 | live Bell | MSTR | -0.57% | 67464671 | [9958617](https://lasna.reactscan.net/tx/0x4ad3cd0651d40aa6966830cb8185121f9ed2ed062ad9082b98dd170ff352ec79) | [67464679](https://sepolia.basescan.org/tx/0xb65271c813df0a82d7e593840fc5ea1c3a9aa25ed3e0a2b8203d563b1f64bfa3) | 8 | **1.6 s** | - |
 | 82 | live Bell | TSLA | -0.01% | 67464671 | [9958617](https://lasna.reactscan.net/tx/0x35a24a372a4e50e843f038ed79526a224d71837bda085bff376cfc1e31501516) | [67464680](https://sepolia.basescan.org/tx/0x5655d4738645ca6c934d4648c34640d6b9c107197896ce6a70fb4bc814187d8f) | 9 | **1.8 s** | - |
+| 83 | live Bell | NVDA | -0.94% | 67500807 | [9965259](https://lasna.reactscan.net/tx/0xa2d26a7863d12cb9a43f43c339a0b9bcd10ffc712fe105574af94f4fcb87a66c) | [67500812](https://sepolia.basescan.org/tx/0xfd101d6e0c2c3c06206bf345f3730d8f3e91e95dd43c2a1ff8b31495e0ff8d40) | 5 | **1.0 s** | - |

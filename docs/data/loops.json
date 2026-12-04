@@ -1,10 +1,10 @@
 {
   "summary": {
-    "generatedAt": "2026-12-04T20:49:08.857Z",
+    "generatedAt": "2026-12-04T22:50:00.498Z",
     "guard": "0x47FfAB786f1E3fcFf63F91Ed3687390da539A40F",
     "reactive": "0x7520A38E2e73c6650aD6Cd8109C2c72d73260A44",
     "all": {
-      "loops": 82,
+      "loops": 83,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 2000,
@@ -18,7 +18,7 @@
       "maxMs": 1800
     },
     "live": {
-      "loops": 73,
+      "loops": 74,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 2000,
@@ -1991,6 +1991,30 @@
       },
       "loopMs": 1800,
       "loopBlocks": 9,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "NVDA",
+      "roundId": "36893488147419105456",
+      "fallPct": 0.9399,
+      "origin": {
+        "block": 67500807,
+        "atMs": 1796422030200
+      },
+      "reactive": {
+        "block": 9965259,
+        "tx": "0xa2d26a7863d12cb9a43f43c339a0b9bcd10ffc712fe105574af94f4fcb87a66c"
+      },
+      "callback": {
+        "block": 67500812,
+        "atMs": 1796422031200,
+        "tx": "0xfd101d6e0c2c3c06206bf345f3730d8f3e91e95dd43c2a1ff8b31495e0ff8d40"
+      },
+      "loopMs": 1000,
+      "loopBlocks": 5,
       "checked": 1,
       "rescued": 0,
       "repaidUsd": 0
