@@ -1,10 +1,10 @@
 {
   "summary": {
-    "generatedAt": "2026-12-08T01:03:28.932Z",
+    "generatedAt": "2026-12-08T06:04:23.999Z",
     "guard": "0x47FfAB786f1E3fcFf63F91Ed3687390da539A40F",
     "reactive": "0x7520A38E2e73c6650aD6Cd8109C2c72d73260A44",
     "all": {
-      "loops": 92,
+      "loops": 93,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 1800,
@@ -18,7 +18,7 @@
       "maxMs": 1800
     },
     "live": {
-      "loops": 83,
+      "loops": 84,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 2000,
@@ -2231,6 +2231,30 @@
       },
       "loopMs": 1600,
       "loopBlocks": 8,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "MSTR",
+      "roundId": "36893488147419109072",
+      "fallPct": 1.4904,
+      "origin": {
+        "block": 68925674,
+        "atMs": 1796707003600
+      },
+      "reactive": {
+        "block": 10227677,
+        "tx": "0xfb1fbe1bf04b052dae22c877d2508593e26ae12897beadb8fc0905decb29c5d1"
+      },
+      "callback": {
+        "block": 68925679,
+        "atMs": 1796707004600,
+        "tx": "0x4b65e4db726c20b45cd6b7ed43604bfa096f34a3b9c37d188dad26e8681babf6"
+      },
+      "loopMs": 1000,
+      "loopBlocks": 5,
       "checked": 1,
       "rescued": 0,
       "repaidUsd": 0
