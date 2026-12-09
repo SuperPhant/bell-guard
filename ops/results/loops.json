@@ -1,13 +1,13 @@
 {
   "summary": {
-    "generatedAt": "2026-12-08T23:08:28.088Z",
+    "generatedAt": "2026-12-09T05:09:57.315Z",
     "guard": "0x47FfAB786f1E3fcFf63F91Ed3687390da539A40F",
     "reactive": "0x7520A38E2e73c6650aD6Cd8109C2c72d73260A44",
     "all": {
-      "loops": 100,
+      "loops": 103,
       "minMs": 600,
       "medianMs": 1400,
-      "p90Ms": 1800,
+      "p90Ms": 2000,
       "maxMs": 2200
     },
     "sandbox": {
@@ -18,7 +18,7 @@
       "maxMs": 1800
     },
     "live": {
-      "loops": 91,
+      "loops": 94,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 2000,
@@ -2423,6 +2423,78 @@
       },
       "loopMs": 1200,
       "loopBlocks": 6,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "MSTR",
+      "roundId": "36893488147419109154",
+      "fallPct": 1.0252,
+      "origin": {
+        "block": 69341018,
+        "atMs": 1796790072400
+      },
+      "reactive": {
+        "block": 10304043,
+        "tx": "0xa301e436742bea50a754e1771815ba653d610427da1c23a1175eb40784266e36"
+      },
+      "callback": {
+        "block": 69341026,
+        "atMs": 1796790074000,
+        "tx": "0x4c04d978cc377c7e88e337bd2201e1b20d3b394318231c34f0334864e3dd9347"
+      },
+      "loopMs": 1600,
+      "loopBlocks": 8,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "NVDA",
+      "roundId": "36893488147419105563",
+      "fallPct": 1.6667,
+      "origin": {
+        "block": 69341018,
+        "atMs": 1796790072400
+      },
+      "reactive": {
+        "block": 10304043,
+        "tx": "0xa7e47d71675656e020c0eb383d2f5df01c32f5eceac95defcb6cc8495eaf2332"
+      },
+      "callback": {
+        "block": 69341027,
+        "atMs": 1796790074200,
+        "tx": "0x4681c39791df608cd0db721faae7e1b2bf5567e52e2ba309c941ff790577dcf9"
+      },
+      "loopMs": 1800,
+      "loopBlocks": 9,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "TSLA",
+      "roundId": "36893488147419105159",
+      "fallPct": 1.0025,
+      "origin": {
+        "block": 69341018,
+        "atMs": 1796790072400
+      },
+      "reactive": {
+        "block": 10304043,
+        "tx": "0x7f6cac953eb1cfcfa80360d73d15d3745071c4e56e85324cb71214bded2b6fef"
+      },
+      "callback": {
+        "block": 69341028,
+        "atMs": 1796790074400,
+        "tx": "0xec2057a8fea06fb89aa9d072fb765d3073aa735c5a9835708fcf08bebb6c4209"
+      },
+      "loopMs": 2000,
+      "loopBlocks": 10,
       "checked": 1,
       "rescued": 0,
       "repaidUsd": 0
