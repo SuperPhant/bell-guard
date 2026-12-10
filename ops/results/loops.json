@@ -1,10 +1,10 @@
 {
   "summary": {
-    "generatedAt": "2026-12-10T05:15:55.532Z",
+    "generatedAt": "2026-12-10T16:18:30.597Z",
     "guard": "0x47FfAB786f1E3fcFf63F91Ed3687390da539A40F",
     "reactive": "0x7520A38E2e73c6650aD6Cd8109C2c72d73260A44",
     "all": {
-      "loops": 112,
+      "loops": 114,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 1800,
@@ -18,7 +18,7 @@
       "maxMs": 1800
     },
     "live": {
-      "loops": 103,
+      "loops": 105,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 2000,
@@ -2711,6 +2711,54 @@
       },
       "loopMs": 800,
       "loopBlocks": 4,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "MSTR",
+      "roundId": "36893488147419109305",
+      "fallPct": 3.0256,
+      "origin": {
+        "block": 69973208,
+        "atMs": 1796916510400
+      },
+      "reactive": {
+        "block": 10420258,
+        "tx": "0xfcb9504a65f193cb3e2be1abd3e4c10c49ba6c306718321c9762ec2364e016d6"
+      },
+      "callback": {
+        "block": 69973216,
+        "atMs": 1796916512000,
+        "tx": "0x2b9203af59d161a897b73e8f5e909a14dcd0e2389b5a6bc2f2e3f54820075cea"
+      },
+      "loopMs": 1600,
+      "loopBlocks": 8,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "NVDA",
+      "roundId": "36893488147419105681",
+      "fallPct": 3.8293,
+      "origin": {
+        "block": 69973208,
+        "atMs": 1796916510400
+      },
+      "reactive": {
+        "block": 10420258,
+        "tx": "0x3385d458986fec75844c4e8f3acf82e98754e5ff2da6956ce43d0050cb5d2d4f"
+      },
+      "callback": {
+        "block": 69973217,
+        "atMs": 1796916512200,
+        "tx": "0x291810842efe6e90281648e0c1fcc55c566fb5da40a8efbba2fb09f9cb488050"
+      },
+      "loopMs": 1800,
+      "loopBlocks": 9,
       "checked": 1,
       "rescued": 0,
       "repaidUsd": 0
