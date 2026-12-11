@@ -1,12 +1,12 @@
 # Full-loop latency
 
-Generated 2026-12-11 16:23 UTC by `ops/src/report.ts` from BellGuard's own events.
+Generated 2026-12-11 18:24 UTC by `ops/src/report.ts` from BellGuard's own events.
 
 A loop starts in the Base Sepolia block where a Bell market records a falling print (the `Observed` log Reactive
 picks up) and ends in the Base Sepolia block where BellGuard runs. Both ends are read from Base's BaseTime
 predeploy (millisecond block timestamps, 200 ms blocks), so the figures are on one clock.
 
-**127 loops: median 1.4 s, 90th percentile 2.0 s, fastest 0.6 s, slowest 2.4 s.**
+**128 loops: median 1.4 s, 90th percentile 2.0 s, fastest 0.6 s, slowest 2.4 s.**
 
 | # | Market | Stock | Print | Origin block | Reactive (Lasna block) | Callback block | Blocks | Loop | Repaid |
 |---|---|---|---|---|---|---|---|---|---|
@@ -137,3 +137,4 @@ predeploy (millisecond block timestamps, 200 ms blocks), so the figures are on o
 | 125 | live Bell | MSTR | -3.98% | 70406655 | [10499954](https://lasna.reactscan.net/tx/0xe347c460f4cbccf78e218eb4c31c96ef0d858ec594f3dd5878d0c93b16d2461f) | [70406661](https://sepolia.basescan.org/tx/0x0c0dd4941dc6e30a980bcf80ab74fff7ec4efab08bd905ac4f254efc725abfb8) | 6 | **1.2 s** | - |
 | 126 | live Bell | NVDA | -0.80% | 70406655 | [10499954](https://lasna.reactscan.net/tx/0x7ea1492b09bbf5581e956b69c7d391a2c2bd1e5cb3a80bc66804f14a5117c9c7) | [70406663](https://sepolia.basescan.org/tx/0x04def2302896853d2d59ea8d404c5e167bb05f900f5adc479e63f3298a4db204) | 8 | **1.6 s** | - |
 | 127 | live Bell | TSLA | -0.21% | 70406655 | [10499954](https://lasna.reactscan.net/tx/0x5ff11d74b0bb9264c6299658b54d5f78462705754bdb05682cc6e5b887b83c3b) | [70406664](https://sepolia.basescan.org/tx/0x67d0bddda78da19907a018dae37ddebc48f747e476c9bf7f7bb7fbfe8decb634) | 9 | **1.8 s** | - |
+| 128 | live Bell | MSTR | -0.33% | 70442835 | [10506611](https://lasna.reactscan.net/tx/0x01fecc9258083254617528a5f636bb4db02a5c386977d5e28dcbb6e5f48c7531) | [70442840](https://sepolia.basescan.org/tx/0x560f789f40ab087702750d2388a2415a4a120995ee52200eca2da8d90274456c) | 5 | **1.0 s** | - |
