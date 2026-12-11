@@ -1,10 +1,10 @@
 {
   "summary": {
-    "generatedAt": "2026-12-10T22:19:35.423Z",
+    "generatedAt": "2026-12-11T05:21:53.732Z",
     "guard": "0x47FfAB786f1E3fcFf63F91Ed3687390da539A40F",
     "reactive": "0x7520A38E2e73c6650aD6Cd8109C2c72d73260A44",
     "all": {
-      "loops": 122,
+      "loops": 124,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 2000,
@@ -18,13 +18,13 @@
       "maxMs": 1800
     },
     "live": {
-      "loops": 113,
+      "loops": 115,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 2000,
       "maxMs": 2400
     },
-    "rescues": 14
+    "rescues": 15
   },
   "loops": [
     {
@@ -2951,6 +2951,54 @@
       },
       "loopMs": 1400,
       "loopBlocks": 7,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "MSTR",
+      "roundId": "36893488147419109346",
+      "fallPct": 0.5641,
+      "origin": {
+        "block": 70208014,
+        "atMs": 1796963471600
+      },
+      "reactive": {
+        "block": 10463429,
+        "tx": "0x55172a70a0d700246aae38e5430b71c3d97a04d886a5bbda0d097325c50426e3"
+      },
+      "callback": {
+        "block": 70208018,
+        "atMs": 1796963472400,
+        "tx": "0x9f7e31adcfbce109ad5db2c03fa690a076cd068ca2ea79191443c24601f79517"
+      },
+      "loopMs": 800,
+      "loopBlocks": 4,
+      "checked": 1,
+      "rescued": 1,
+      "repaidUsd": 94.347036
+    },
+    {
+      "market": "live Bell",
+      "stock": "TSLA",
+      "roundId": "36893488147419105211",
+      "fallPct": 1.0199,
+      "origin": {
+        "block": 70208014,
+        "atMs": 1796963471600
+      },
+      "reactive": {
+        "block": 10463429,
+        "tx": "0xb7f22ea930940cf9cfc839927643ad6ff25aee5055ddfa8711b686ccec21f5b3"
+      },
+      "callback": {
+        "block": 70208019,
+        "atMs": 1796963472600,
+        "tx": "0x58081f4aee33084af31d44f084ee77bb9716d5bbc11f0eb8417e78f58bae473b"
+      },
+      "loopMs": 1000,
+      "loopBlocks": 5,
       "checked": 1,
       "rescued": 0,
       "repaidUsd": 0
