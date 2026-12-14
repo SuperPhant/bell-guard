@@ -1,12 +1,12 @@
 # Full-loop latency
 
-Generated 2026-12-14 15:38 UTC by `ops/src/report.ts` from BellGuard's own events.
+Generated 2026-12-14 18:38 UTC by `ops/src/report.ts` from BellGuard's own events.
 
 A loop starts in the Base Sepolia block where a Bell market records a falling print (the `Observed` log Reactive
 picks up) and ends in the Base Sepolia block where BellGuard runs. Both ends are read from Base's BaseTime
 predeploy (millisecond block timestamps, 200 ms blocks), so the figures are on one clock.
 
-**135 loops: median 1.4 s, 90th percentile 2.0 s, fastest 0.6 s, slowest 2.4 s.**
+**138 loops: median 1.4 s, 90th percentile 2.0 s, fastest 0.6 s, slowest 2.4 s.**
 
 | # | Market | Stock | Print | Origin block | Reactive (Lasna block) | Callback block | Blocks | Loop | Repaid |
 |---|---|---|---|---|---|---|---|---|---|
@@ -145,3 +145,6 @@ predeploy (millisecond block timestamps, 200 ms blocks), so the figures are on o
 | 133 | live Bell | NVDA | -0.09% | 71508230 | [10703038](https://lasna.reactscan.net/tx/0xf597435d696268de49979f27ad7f5144ab8c227d44fd2486b0a8cf2b8d25430a) | [71508238](https://sepolia.basescan.org/tx/0xf50560265044cdaa23f67770474ca7abd5669b21e5c3b6d0552542c874e4da2b) | 8 | **1.6 s** | - |
 | 134 | live Bell | MSTR | -2.08% | 71688807 | [10736346](https://lasna.reactscan.net/tx/0x8b80758bd2d7027e6dfb1f2b987a2ec5806b7446e0457d0db6f6fa0f51dcce9b) | [71688811](https://sepolia.basescan.org/tx/0xcba032239e11756f7f474e97f15e8b513c64b5b9da5f0e5515a2a23162e88a90) | 4 | **0.8 s** | - |
 | 135 | live Bell | NVDA | -0.54% | 71688807 | [10736346](https://lasna.reactscan.net/tx/0x63085579c31d7c35447c95ffc4b9444e8095844dd9535eea6156f3ff970dfee7) | [71688813](https://sepolia.basescan.org/tx/0xa405c5e1a033d3e2a3a0981d21032eb69714c50913852318974cb6c19968299a) | 6 | **1.2 s** | - |
+| 136 | live Bell | MSTR | -3.03% | 71742964 | [10746343](https://lasna.reactscan.net/tx/0x2be3454e4587ee1f4fd8c440767af8bf20a435487397f8f7bcfea315971eb5e8) | [71742967](https://sepolia.basescan.org/tx/0x08dfb1f950a7f99ab4573e41e0e48cb25d22c7afd81aa31af3e2a8ca2d8349f8) | 3 | **0.6 s** | - |
+| 137 | live Bell | NVDA | -2.10% | 71742964 | [10746343](https://lasna.reactscan.net/tx/0xbe974d839a8035cd43c6a85805041a203abc1395b1790a427a573f1c6f612efa) | [71742968](https://sepolia.basescan.org/tx/0x33cc9ba4ed91e8cc597f89636ab64be79365bba75a867d776fb105db74c81942) | 4 | **0.8 s** | - |
+| 138 | live Bell | TSLA | -0.56% | 71742964 | [10746343](https://lasna.reactscan.net/tx/0x407c65894a677d54ed7cc7e29f6d509addbfd4e6b8abd7cbe222fa239803ed02) | [71742970](https://sepolia.basescan.org/tx/0xd3b142c6fd5b32086fafc1081514e3bafbee49e342ee6e413bb8a2d745836c27) | 6 | **1.2 s** | - |
