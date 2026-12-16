@@ -1,12 +1,12 @@
 # Full-loop latency
 
-Generated 2026-12-16 18:50 UTC by `ops/src/report.ts` from BellGuard's own events.
+Generated 2026-12-16 22:52 UTC by `ops/src/report.ts` from BellGuard's own events.
 
 A loop starts in the Base Sepolia block where a Bell market records a falling print (the `Observed` log Reactive
 picks up) and ends in the Base Sepolia block where BellGuard runs. Both ends are read from Base's BaseTime
 predeploy (millisecond block timestamps, 200 ms blocks), so the figures are on one clock.
 
-**159 loops: median 1.4 s, 90th percentile 2.0 s, fastest 0.6 s, slowest 2.4 s.**
+**160 loops: median 1.4 s, 90th percentile 2.0 s, fastest 0.6 s, slowest 2.4 s.**
 
 | # | Market | Stock | Print | Origin block | Reactive (Lasna block) | Callback block | Blocks | Loop | Repaid |
 |---|---|---|---|---|---|---|---|---|---|
@@ -169,3 +169,4 @@ predeploy (millisecond block timestamps, 200 ms blocks), so the figures are on o
 | 157 | live Bell | TSLA | -1.72% | 72573822 | [10899614](https://lasna.reactscan.net/tx/0xeb3d4b3fefb6ecee44ecf56fbfbcd6f75aca25c3607ceeea49b8264702cc7fbb) | [72573832](https://sepolia.basescan.org/tx/0xc19e489198aec60acc4520596acd97ae93117515e62f9ef250f32542e2aff89b) | 10 | **2.0 s** | - |
 | 158 | live Bell | NVDA | -0.04% | 72610002 | [10906288](https://lasna.reactscan.net/tx/0x4e72cdd2a640c71b124cef197b43a4be7339cf5372d959e6b34b409654599286) | [72610008](https://sepolia.basescan.org/tx/0x30c3a6901157c0d8af79aabf189506cb4f9f4b12984fd3d3c70f655395e096bc) | 6 | **1.2 s** | - |
 | 159 | live Bell | TSLA | -0.47% | 72610002 | [10906288](https://lasna.reactscan.net/tx/0xd7691d027c51281f751d7bbd7c9dc554d61e1d69f4f9867ef66cedf2af88d0a7) | [72610009](https://sepolia.basescan.org/tx/0x1ac9257f79f190d8e79b59592609ed4fc40eddacd4c441490f93431444134d86) | 7 | **1.4 s** | - |
+| 160 | live Bell | TSLA | -0.02% | 72682334 | [10919686](https://lasna.reactscan.net/tx/0x79b9fe19e1f9223db6caba70ea8ae4e0ad4f52d0d6a481e119d3099211071f49) | [72682343](https://sepolia.basescan.org/tx/0x9eb1e2355e01c2b50c0d4b5bb3ce29b5bccebef0246dc15ad07c7a249c0dcf6c) | 9 | **1.8 s** | - |
