@@ -1,13 +1,13 @@
 {
   "summary": {
-    "generatedAt": "2026-12-21T21:00:09.313Z",
+    "generatedAt": "2026-12-21T23:01:03.117Z",
     "guard": "0x47FfAB786f1E3fcFf63F91Ed3687390da539A40F",
     "reactive": "0x7520A38E2e73c6650aD6Cd8109C2c72d73260A44",
     "all": {
-      "loops": 179,
+      "loops": 181,
       "minMs": 600,
       "medianMs": 1400,
-      "p90Ms": 2000,
+      "p90Ms": 1800,
       "maxMs": 2400
     },
     "sandbox": {
@@ -18,7 +18,7 @@
       "maxMs": 1800
     },
     "live": {
-      "loops": 170,
+      "loops": 172,
       "minMs": 600,
       "medianMs": 1400,
       "p90Ms": 2000,
@@ -4319,6 +4319,54 @@
       },
       "loopMs": 1200,
       "loopBlocks": 6,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "MSTR",
+      "roundId": "36893488147419109832",
+      "fallPct": 0.4349,
+      "origin": {
+        "block": 74846235,
+        "atMs": 1797891115800
+      },
+      "reactive": {
+        "block": 11319158,
+        "tx": "0xb892d426d819c4e439d5b5167e4b25c64ffe83ee0de5a7955dbfe35ba2d65fea"
+      },
+      "callback": {
+        "block": 74846241,
+        "atMs": 1797891117000,
+        "tx": "0x283bada47182ef988883b5630ac3be5a1b7738c69f0f31796e64f4639feae037"
+      },
+      "loopMs": 1200,
+      "loopBlocks": 6,
+      "checked": 1,
+      "rescued": 0,
+      "repaidUsd": 0
+    },
+    {
+      "market": "live Bell",
+      "stock": "TSLA",
+      "roundId": "36893488147419105387",
+      "fallPct": 0.5519,
+      "origin": {
+        "block": 74846235,
+        "atMs": 1797891115800
+      },
+      "reactive": {
+        "block": 11319158,
+        "tx": "0x8f2be1784d0ee0c9df42f10a8d5d952cf517a37e38658972484a120c858720b0"
+      },
+      "callback": {
+        "block": 74846242,
+        "atMs": 1797891117200,
+        "tx": "0xcc25d77219fbe0f333664646c6269bdbde44f5026def6b944dfaf1a1a4b1bdee"
+      },
+      "loopMs": 1400,
+      "loopBlocks": 7,
       "checked": 1,
       "rescued": 0,
       "repaidUsd": 0
